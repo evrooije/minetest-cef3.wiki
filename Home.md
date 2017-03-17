@@ -48,6 +48,7 @@ cd ~/minetest-cef3/bin
 Create a new single player game and choose the Browser Test game, or if you want, copy the browser mod in games/browser_test/mods/browser to any other game where you would like to test the browser functionality e.g. in minetest_game if you like and start that game. At the time of writing, [MOD] Browser [browser] only supports a new FormSpec element called, how original, "browser". It sets the FormSpec size, the browser size and URL to display when punching the node. In the game, do:
 
 ```
+/grant singleplayer all
 /give singleplayer browser:browser
 ```
 
