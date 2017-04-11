@@ -2,4 +2,6 @@ Following has changed from the 0.4.15 Minetest code: There are two new source fi
 
 src/CMakeLists.txt is modified to support ENABLE_CEF3 to switch on browser support and if enabled a CEF3_PREFIX must be supplied for the CEF3 binary directory to compile and link against. Internally it sets the CEF3_SHARED_LIBRARY, CEF3_WRAPPER_LIBRARY and CEF3_INCLUDE_DIR. mt_cef.cpp is added to the client_SRCS. -std=c++11 has been added to the C++ compiler flags.
 
+For now, enabling/ disabling CEF3 has led to the code being riddled with #ifdef directives. This needs to be fixed by using a factory pattern and dynamically creating an interactive type GUI element or node.
+
 TODO describe node support changes
