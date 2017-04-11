@@ -1,0 +1,5 @@
+It is possible to provide native C++ functions to the CEF3 V8 JavaScript engine. This allows these C++ functions to be used in the browser and any JavaScript code running in that browser. It is therefore be perfectly possible to support the Minetest Lua API in the browser's JavaScript. It will require a similar API to be built in the V8 engine and for the API to be kept in sync, which is going to be quite some work.
+
+The approach therefore should be to build a PoC that e.g. puts a block when clicking on a button in the browser (basically node ID string e.g. default:dirt, and x, y, z position). Once this PoC works, it can be rebuilt in a more extensive copy of the Lua API.
+
+More information on how to create custom JavaScript functions in C++ here: https://bitbucket.org/chromiumembedded/cef/wiki/JavaScriptIntegration.md#markdown-header-js-functions
