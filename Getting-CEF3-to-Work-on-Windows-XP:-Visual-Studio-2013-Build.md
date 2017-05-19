@@ -123,6 +123,24 @@ Copy the locales directory, so there should be a Release/locales and Debug/local
 
 ### Run cefclient.exe
 
-The moment of truth. Double click cefclient.exe and see if it works or if it crashes and burns. If all went well it should open a Window and open Google. If there are any issues 
+The moment of truth. Double click cefclient.exe and see if it works or if it crashes and burns. If all went well it should open a Window and open Google. If there are any issues you can check the debug.log file to try and determine the cause.
 
-The real moment of truth however is to see if it works on Windows XP. Copy the entire <cef_binary>/tests/ceflcient/Release or <cef_binary>/tests/cefclient/Debug to the Windows 
+The real moment of truth however is to see if it works on Windows XP. Copy the entire <cef_binary>/tests/ceflcient/Release or <cef_binary>/tests/cefclient/Debug to the Windows XP (virtual) machine. On the XP box, start cefclient.exe and pray that it starts.
+
+### Troubleshooting
+
+A couple of things could go wrong:
+
+* It says it is not a valid Windows application: Make sure the target platform is v120_xp and NOT v120, and make sure the correct DLLs are used. E.g. ensure that you are not using the DLLs provided by the binary package as they might not work on XP, but rather use the ones provided by the CEF3.2623 redistributable that you downloaded with NuGet
+* It can't open specific DLLs: Make sure you have the right copied, e.g. 64 bit DLLs for a 64 bit cefclient build, and again, make sure you are not using the DLLs provided by the binary package
+* It crashes: Check the debug.log. A common mistake is to forget to copy the icudtl.dat file to the same directory where the cefclient is installed. Other causes could again be issues with wrong DLLs, so make sure those are all correct as per the above points
+
+### Next Steps
+
+You know have all the components needed to integrate CEF3 in Minetest. Fire up CMake GUI on minetest-cef3, supply the libcef.lib and libcef_dll_wrapper.lib files provided in <cef_sdk> as the CEF3 shared and wrapper library in CMake, provide <cef_sdk> as the CEF3 include and setup all the other stuff and dependencies needed for Minetest. Make sure Minetest is built as MD (multi-threading dynamic) and NOT MT (multi-threading static) as that will result in a conflict of library types to be linked, which will fail. You can set that up in the CMake configuration under advanced options, or you can modify the project in VS2013 (but make sure you update all projects in the solution).
+
+Configure and generate the make files for VS2013, open the solution and change the target platform again to be v120_xp in order to build Minetest for Windows XP. If all is well, it should build, but you may need to tweak things here and there (check include directories, target platform, runtime library to be used, linker options, etc.).
+
+### Next Steps
+
+This is a lot of trouble to get this to work, so if you have to venture into this, I wish you good luck trooper! Oh, and you are on your own, as I will not support any of the above whatsoever or answer any questions about this, nor will the chromiumembedded team as this approach is completely unsupported by them.
