@@ -141,6 +141,8 @@ You know have all the components needed to integrate CEF3 in Minetest. Fire up C
 
 Configure and generate the make files for VS2013, open the solution and change the target platform again to be v120_xp in order to build Minetest for Windows XP. If all is well, it should build, but you may need to tweak things here and there (check include directories, target platform, runtime library to be used, linker options, etc.).
 
-### Next Steps
+Once you have your minetest.exe, copy the entire contents of the cefclient (Release or Debug) into the same directory as minetest.exe!!! Meaning, all things like libcef.dll, icudtl.dat, the pak files, locales directory, the .bin blobs, all the other DLLs, etc. etc. Start Minetest and create the browser test game, place a browser block, punch it and hope that it does not crash. In case of issues, check the debug.txt file (note! called txt in this case).
 
-This is a lot of trouble to get this to work, so if you have to venture into this, I wish you good luck trooper! Oh, and you are on your own, as I will not support any of the above whatsoever or answer any questions about this, nor will the chromiumembedded team as this approach is completely unsupported by them.
+### Some Final Words
+
+This is a lot of trouble to get this to work. It took me almost 2 weeks and 10 tries to figure this out. So if you have to venture into this, I wish you good luck trooper! Oh, and you are on your own, as I will NOT support any of the above whatsoever or answer any questions about this, nor will the chromiumembedded team as this approach is completely unsupported by them.
