@@ -1,15 +1,22 @@
 ### Prerequisites
 
+* Windows 7 or higher (physical or virtual machine) to run VS2013
+* Windows XP (physical or virtual machine) to test the end product
 * NuGet
 * Git
 * Visual Studio 2013/ Visual Studio Express 2013
 * CMake and CMake GUI
 * Windows versions of the dependent DLLs
+(* Optional: Visual Studio 2010/ Visual Studio Express 2010 or the v100/ v90 platform kits installed on the VS2013 box, in order to target older platforms from within VS2013. NOTE: I have NOT tested this, so you are on your own)
 
 ### The Issue
 The latest version of CEF3 supporting Windows XP is the 2623 branch. Unfortunately there no longer is a binary build available of this version as the cefbuilds.com site is no longer available and the Spotify provided builds do not go all the way back to the versions that support XP. At this moment the Minetest-CEF3 project does not provide its own browser client and depends on the cefclient.exe which can only be built easily using the CEF binary package. Building such a browser is not trivial and will take quite some time to complete. The alternative (completely building libcef from source) is a major pain, depends on the Chrome sources and can easily take a whole day to compile.
 
-### The Quick and Dirty Solution
+Another issue is the minimum requirement of CEF to be built with Visual Studio 2013+. Even though VS2013 can target Windows XP, it can only run on Windows 7. So there is no option to compile CEF3 on Windows XP using VS2010, nor is there the possibility to run VS2013 on Windows XP.
+
+### The "Quick" and Dirty Solution
+First of all, make sure you have Visual Studio (Express) 2013 installed on a minimum Windows 7 box. Have a separate Windows XP box available for testing. For this you may want to run a virtual machine on your main box.
+
 CEF3 consists of various elements which are all available online. Finding the right combination of these elements and adjusting some of them in the right way will allow for an older version of the cefclient.exe to be "easily" built and linked against the older static libcef_wrapper library (linked against the older libcef runtime). These elements are:
 
 * The CEF3 2623 runtime distributable (libcef.dll): This is available as part of the CefSharp project as a NuGet package
@@ -57,7 +64,10 @@ If at this point you are starting to get clueless, reconsider if you should be d
 
 Close CMake, remove CMakeCache.txt, open CMake, make sure the directories are set correctly still. At this point you might already want to try and change any compiler/ linker options, but for some reason when I did this, it had no effect and I still had to manually change some options in Visual Studio itself. When ready, hit configure, configure again, solve issues and when all is done and configuring correctly, hit configure again and then generate to generate the VS2013 solution.
 
-DO THE FOLLOWING FOR BOTH Release AND Debug! Open the solution. Now make sure the platform toolset is changed to v120_xp (should work out of the box on WinXP SP3). I have not tried v100 or v90 so I don't know whether that would work, but v120_xp should be sufficient. So open the cefclient project property pages and change toolset to v120_xp. If you do not know what I am talking about or how to do this, Google it. But maybe then again this might not be for you ...
+### Open the Visual Studio Solution and Make Necessary Changes
+Open the solution and modify the cefclient project references in order to decouple the cefclient project from the other projects in the solution (this could have been done in the CMakeLists.txt but at the time I really did not want to bother doing so). So, under common properties, remove all references except ZERO_CHECK. This will unlock the project dependencies. Apply the changes and close the properties. Right click on the cefclient project, then open Build Dependencies->Project Dependencies. In here, make sure everything is unchecked except ZERO_CHECK.
+
+Open the cefclient project properties again and DO THE FOLLOWING FOR BOTH Release AND Debug! Make sure the platform toolset is changed to v120_xp (should work out of the box on WinXP SP3). I have not tried v100 or v90 so I don't know whether that would work, but v120_xp should be sufficient. So open the cefclient project property pages and change toolset to v120_xp. If you do not know what I am talking about or how to do this, Google it. But maybe then again this might not be for you ...
 
 Then double check the following as well for both Release and Debug:
 
@@ -89,3 +99,30 @@ For the Debug configuration (when targeting x64):
 
 <cef_sdk>\CEF\x64\debug\libcef.lib  
 <cef_sdk>\CEF\x64\debug\VS2013\libcef_dll_wrapper.lib
+
+At this stage, all should be good to go (I hope I did not miss or forget anything ...........) So time to build.
+
+### Start the Build and Manually Copy CEF3 Dependencies
+Do not do a full build of the solution, as that really makes no sense (e.g. why build the libcef_dll_wrapper if we already have one). We can safely do a build of the cefclient project only. As we removed the build dependency on the other projects, those will not be built and potentially cause problems. Solve any remaining issues e.g. things I forgot to mention in the previous steps.
+
+If all goes well, you will find the build result in <cef_binary>/tests/cefclient/Release or <cef_binary>/tests/cefclient/Debug depending on the config used to build the project! But we are _STILL_ not done yet, as we need to copy a bunch of stuff to the Release/ Debug directories still. Copy the following files to both the Release and Debug directories:
+
+When targeting x86:
+
+All files (all the DLLs and the two .bin binary blob files) under <cef_runtime>/CEF/x86 must be copied to <cef_binary>/tests/cefclient/Release and <cef_binary>/tests/cefclient/Debug
+
+When targeting x64:
+
+All files (all the DLLs and the two .bin binary blob files) under <cef_runtime>/CEF/x64 must be copied to <cef_binary>/tests/cefclient/Release and <cef_binary>/tests/cefclient/Debug
+
+For both x86 and x64:
+
+Copy the icudtl.dat file to Release and Debug!!!!! If this file is not there, CEF3 will not work!  
+All the pak files under <cef_runtime>/CEF must be copied to the Release and Debug directories  
+Copy the locales directory, so there should be a Release/locales and Debug/locales
+
+### Run cefclient.exe
+
+The moment of truth. Double click cefclient.exe and see if it works or if it crashes and burns. If all went well it should open a Window and open Google. If there are any issues 
+
+The real moment of truth however is to see if it works on Windows XP. Copy the entire <cef_binary>/tests/ceflcient/Release or <cef_binary>/tests/cefclient/Debug to the Windows 
