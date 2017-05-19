@@ -7,7 +7,7 @@
 * Visual Studio 2013/ Visual Studio Express 2013
 * CMake and CMake GUI
 * Windows versions of the dependent DLLs
-(* Optional: Visual Studio 2010/ Visual Studio Express 2010 or the v100/ v90 platform kits installed on the VS2013 box, in order to target older platforms from within VS2013. NOTE: I have NOT tested this, so you are on your own)
+* (Optional: Visual Studio 2010/ Visual Studio Express 2010 or the v100/ v90 platform kits installed on the VS2013 box, in order to target older platforms from within VS2013. NOTE: I have NOT tested this, so you are on your own)
 
 ### The Issue
 The latest version of CEF3 supporting Windows XP is the 2623 branch. Unfortunately there no longer is a binary build available of this version as the cefbuilds.com site is no longer available and the Spotify provided builds do not go all the way back to the versions that support XP. At this moment the Minetest-CEF3 project does not provide its own browser client and depends on the cefclient.exe which can only be built easily using the CEF binary package. Building such a browser is not trivial and will take quite some time to complete. The alternative (completely building libcef from source) is a major pain, depends on the Chrome sources and can easily take a whole day to compile.
